@@ -3,8 +3,13 @@ import pg from "pg";
 
 const { Pool } = pg;
 
+const isTest = process.env.NODE_ENV === "test";
+const databaseUrl = isTest
+  ? process.env.DATABASE_TEST_URL
+  : process.env.DATABASE_URL;
+
 export const pool = new Pool({
-  connectionString: process.env.DATABASE_URL,
+  connectionString: databaseUrl,
   ssl: { rejectUnauthorized: false }, // requis pour Neon
 });
 

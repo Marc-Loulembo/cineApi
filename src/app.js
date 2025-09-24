@@ -13,6 +13,20 @@ app.use(cors());
 app.use(express.json());
 app.use(morgan("dev"));
 
+// Route racine - information sur l'API
+app.get("/", (req, res) => {
+  res.json({
+    message: "CineFast API",
+    version: "1.0.0",
+    endpoints: {
+      health: "/health",
+      films: "/films", 
+      reviews: "/reviews/films/:id/reviews",
+      documentation: "/api-docs"
+    }
+  });
+});
+
 // Healthcheck
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
